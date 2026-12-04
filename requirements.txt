@@ -1,0 +1,3 @@
+python-multipart
+PyMuPDF
+sentence-transformers

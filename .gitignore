@@ -4,18 +4,25 @@ venv/
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 
 # Environment secrets
 .env
-
-# Generated outputs
-reports/
-results/
-
-# Vector database
-chroma_db/
+.env.*
 
 # IDE files
 .vscode/
+
+# Generated reports
+reports/
+results/
+
+# Local database and uploaded data
+storage/chroma/
+storage/chunks/
+storage/metadata/
+storage/uploads/
+
+# ChromaDB
+chroma_db/
