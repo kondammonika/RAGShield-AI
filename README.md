@@ -217,14 +217,12 @@ RAGShield-AI/
 
 ```bash
 git clone <(https://github.com/kondammonika/RAGShield-AI)>
-cd RAGShield-AI
-```
+
 
 ### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
-```
 
 Activate on Windows:
 
@@ -309,3 +307,4 @@ The current project establishes the RAG application and automated quality testin
 **AI Quality Engineering Portfolio Project**
 
 Built to demonstrate the application of Python automation, API testing, RAG architecture, LLM integration, and GenAI quality engineering principles.
+The project executes 10 golden dataset scenarios against the RAG application and collects generated answers, retrieved contexts, and expected answers for evaluation. RAGAS metric-based scoring is not yet implemented.
