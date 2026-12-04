@@ -1,151 +1,101 @@
 # RAGShield AI – Enterprise GenAI Reliability & Quality Engineering Platform
 
-An AI-powered enterprise knowledge assistant and quality engineering platform designed to validate the reliability of Retrieval-Augmented Generation (RAG) applications.
+RAGShield AI is a document-based question-answering application built using Retrieval-Augmented Generation (RAG). It allows users to upload enterprise policy documents and ask questions about their contents.
 
-RAGShield AI retrieves information from enterprise policy documents, generates context-grounded answers using a locally hosted Large Language Model (LLM), and provides automated testing for APIs, document processing, policy integrity, retrieval, and AI response workflows.
-
-## Project Overview
-
-Enterprise AI applications can produce inaccurate answers when documents are outdated, retrieval is incorrect, or generated responses are not grounded in source information.
-
-RAGShield AI addresses these challenges through a document-based RAG application and an automated quality engineering framework.
-
-The project uses fictional HR and travel policy documents to demonstrate enterprise knowledge retrieval, policy version management, and AI application testing.
+The project combines a RAG application with automated quality checks for document ingestion, policy version management, retrieval, and API behavior. It is designed to demonstrate how an AI-powered application can be tested for reliability and correctness.
 
 ## Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python 3.11 |
-| Backend Framework | FastAPI |
-| API | REST APIs |
-| Test Automation | Pytest |
-| AI Architecture | Retrieval-Augmented Generation (RAG) |
-| LLM | Llama 3.2 3B |
-| LLM Runtime | Ollama |
-| Embedding Model | all-MiniLM |
-| Vector Database | ChromaDB |
-| Document Processing | PyMuPDF |
-| API Testing | Python Requests, FastAPI TestClient |
-| Data Format | JSON |
-| Version Control | Git |
+- **Language:** Python 3.11
+- **API Framework:** FastAPI
+- **Testing:** Pytest
+- **LLM:** Llama 3.2 3B
+- **LLM Runtime:** Ollama
+- **Embedding Model:** all-MiniLM
+- **Vector Database:** ChromaDB
+- **Document Processing:** PyMuPDF
+- **API Testing:** Requests, FastAPI TestClient
+- **Version Control:** Git and GitHub
 
-## Architecture
+## Application Overview
 
-```text
-                 ENTERPRISE DOCUMENTS
-                    PDF / TXT
-                       |
-                       v
-              DOCUMENT INGESTION
-                       |
-             Text Extraction
-                       |
-                  Chunking
-                       |
-             Metadata Validation
-                       |
-                       v
-              EMBEDDING GENERATION
-                  all-MiniLM
-                       |
-                       v
-                  CHROMADB
-                Vector Storage
-                       |
-                       v
-                USER QUESTION
-                       |
-                       v
-              SEMANTIC RETRIEVAL
-                       |
-                       v
-              RETRIEVED CONTEXT
-                       |
-                       v
-               OLLAMA / LLAMA 3.2
-                Answer Generation
-                       |
-                       v
-                GENERATED ANSWER
-                       |
-                       v
-                QUALITY VALIDATION
-                PYTEST AUTOMATION
-```
+RAGShield AI uses enterprise HR and travel policy documents as its knowledge source.
+
+Documents are processed and converted into text chunks. Embeddings are generated and stored in ChromaDB. When a user submits a question, the application retrieves relevant document content and passes it to the language model to generate a response based on the retrieved context.
+
+The application also maintains policy metadata and validates policy versions during document ingestion to prevent outdated policy versions from being treated as active.
 
 ## Key Features
 
-### 1. Document Ingestion and Processing
-- Supports PDF and TXT document uploads.
-- Extracts document content using PyMuPDF and text processing.
-- Splits documents into chunks for retrieval.
-- Generates embeddings and stores them in ChromaDB.
-- Validates file type, size, empty documents, and duplicate uploads.
+### Document Ingestion
 
-### 2. Retrieval-Augmented Generation
-- Uses semantic search to retrieve relevant document chunks.
-- Generates responses using locally hosted Llama 3.2 3B through Ollama.
-- Uses retrieved document context to ground generated answers.
-- Returns source document information with answers.
-- Handles questions when relevant information is unavailable.
+- Supports TXT and PDF document uploads.
+- Extracts text from uploaded documents.
+- Splits extracted content into smaller chunks.
+- Generates embeddings using Ollama.
+- Stores document chunks and metadata in ChromaDB.
+- Validates file type, file size, empty documents, and duplicate uploads.
 
-### 3. Enterprise Policy Version Management
-- Extracts policy identifiers, versions, and statuses.
-- Validates policy metadata and version transitions.
-- Detects duplicate policy versions.
-- Maintains active and superseded policy states.
-- Automatically supersedes previous active policy versions.
-- Excludes superseded policy documents from retrieval.
+### Retrieval-Augmented Generation
 
-### 4. AI Quality Engineering and Test Automation
-- Maintains a golden question dataset containing factual, missing-information, conflicting-version, and adversarial scenarios.
-- Automates API and document ingestion validation.
-- Tests policy integrity and version management.
-- Validates embedding and retrieval components.
-- Tests LLM integration and RAG workflows.
-- Collects generated answers and retrieved text contexts for evaluation.
+- Retrieves relevant document chunks using semantic search.
+- Uses retrieved content as context for answer generation.
+- Integrates the Llama 3.2 3B model through Ollama.
+- Returns the generated answer along with source document names.
+- Returns a fallback response when relevant context is unavailable.
 
-### 5. Automated Regression Testing
-- Uses Pytest for automated test execution.
-- Supports fixtures, parametrized tests, and mocked integrations.
-- Validates application components through a regression test suite.
-- Generates JUnit XML test execution reports.
+### Policy Version Management
 
-## Quality Validation Results
+- Validates policy metadata, including policy ID, version, and status.
+- Checks for duplicate policy versions.
+- Validates policy version transitions.
+- Ensures that only one version of a policy is active.
+- Automatically marks the previous active version as superseded when a new version is activated.
+- Excludes superseded policy versions from retrieval.
 
-| Validation | Result |
-|---|---:|
-| Automated Pytest test cases | 88 passed |
-| Golden dataset scenarios executed | 10 completed |
-| Evaluation data collection failures | 0 |
-| JUnit XML report | Generated |
+### Automated Quality Testing
 
-*Results reflect the current validated project execution.*
+Pytest is used to validate application behavior across different areas:
+
+- API endpoint validation.
+- Document upload and ingestion scenarios.
+- File validation and error handling.
+- Policy metadata and version integrity.
+- Duplicate document handling.
+- Embedding and vector database integration.
+- Retrieval and LLM integration.
+- End-to-end question-answering scenarios.
+
+### Golden Dataset
+
+A golden dataset is maintained in JSON format to validate expected application behavior across different question categories.
+
+The dataset contains 10 scenarios covering:
+
+- Factual questions.
+- Questions about information not present in the documents.
+- Ambiguous questions.
+- Conflicting policy versions.
+- Adversarial question scenarios.
+
+The evaluation runner executes the questions against the RAG application and collects generated answers, retrieved contexts, source information, and expected reference data.
+
+The collected evaluation data is saved as a JSON output for further analysis.
+
+**Note:** The current evaluation runner performs golden dataset execution and evaluation-data collection. RAGAS metric-based scoring, including Faithfulness and Answer Relevancy, is not currently implemented.
 
 ## API Endpoints
 
-Base URL: `http://127.0.0.1:8000`
-
-| Method | Endpoint | Purpose |
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Application health check |
-| POST | `/api/v1/documents/ingest` | Upload and process documents |
-| GET | `/api/v1/documents` | List ingested documents |
-| POST | `/api/v1/chat` | Ask questions using RAG |
+| GET | `/health` | Checks application health |
+| POST | `/api/v1/documents/ingest` | Uploads and processes a document |
+| GET | `/api/v1/documents` | Lists ingested documents |
+| POST | `/api/v1/chat` | Accepts a question and returns an answer with sources |
 
-Interactive API documentation:
+Interactive API documentation is available at:
 
 `http://127.0.0.1:8000/docs`
-
-### Sample Chat Request
-
-```json
-{
-    "question": "How many annual leave days do employees receive?",
-    "top_k": 3
-}
-```
 
 ## Project Structure
 
@@ -154,157 +104,130 @@ RAGShield-AI/
 │
 ├── app/
 │   ├── api/
-│   │   ├── chat.py
-│   │   └── documents.py
-│   │
 │   ├── rag/
-│   │   ├── document_processor.py
-│   │   ├── chunker.py
-│   │   ├── embeddings.py
-│   │   ├── vector_store.py
-│   │   ├── retriever.py
-│   │   ├── qa.py
-│   │   ├── policy_metadata.py
-│   │   ├── policy_validator.py
-│   │   └── policy_activation.py
-│   │
-│   └── llm/
-│       └── ollama_client.py
+│   └── main.py
 │
-├── tests/
-│   ├── api/
-│   ├── rag/
-│   ├── llm/
-│   ├── security/
-│   └── regression/
+├── datasets/
+│   ├── documents/
+│   └── questions/
+│       └── golden_dataset.json
+│
+├── docs/
 │
 ├── evaluation/
 │   └── ragas/
 │       ├── dataset_loader.py
 │       └── run_evaluation.py
 │
-├── datasets/
-│   ├── documents/
-│   ├── questions/
-│   ├── golden_answers/
-│   └── adversarial/
-│
-├── config/
-├── docs/
-├── reports/
-├── results/
 ├── scripts/
-├── storage/
 │
-├── .env.example
-├── .gitignore
-├── pytest.ini
+├── tests/
+│
 ├── requirements.txt
 ├── requirements-evaluation.txt
+├── .gitignore
 └── README.md
-```
 
-## Setup and Installation
 
-### Prerequisites
+Generated evaluation results, test reports, local vector database files, uploaded files, and Python virtual environments are maintained locally and excluded from version control.
+
+## Prerequisites
+
 - Python 3.11
 - Git
 - Ollama
 - Llama 3.2 3B model
 - all-MiniLM embedding model
 
+## Setup and Execution
+
 ### 1. Clone the repository
 
-```bash
-git clone <(https://github.com/kondammonika/RAGShield-AI)>
+
+git clone https://github.com/kondammonika/RAGShield-AI.git
+cd RAGShield-AI
 
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
-```bash
+Windows:
+
+
 python -m venv venv
+venv\Scripts\activate
 
-Activate on Windows:
 
-```powershell
-.\venv\Scripts\Activate.ps1
-```
+### 3. Install project dependencies
 
-### 3. Install dependencies
-
-```bash
 python -m pip install -r requirements.txt
-```
 
-### 4. Download the Ollama models
 
-```bash
+### 4. Start Ollama
+
+Ensure Ollama is installed and running.
+
+Pull the required models:
+
+
 ollama pull llama3.2:3b
 ollama pull all-minilm
-```
 
-Ensure Ollama is running locally.
 
-### 5. Start the FastAPI application
+### 5. Start the application
 
-```bash
-python -m uvicorn app.main:app --reload
-```
 
-Open:
+uvicorn app.main:app --reload
+
+
+The application will be available at:
+
+`http://127.0.0.1:8000`
+
+API documentation:
 
 `http://127.0.0.1:8000/docs`
 
 ## Running Automated Tests
 
-Run the complete test suite:
+Run the test suite from the project root:
 
-```bash
 python -m pytest -q
-```
 
-Generate a JUnit XML report:
 
-```bash
-python -m pytest -q --junitxml=reports/test-results.xml
-```
+On the development Windows environment, third-party pytest plugin auto-loading was disabled to avoid an unrelated plugin loading issue:
 
-On Windows environments where third-party pytest plugin auto-loading is blocked by application security policy, the following workaround was used for the validated test run:
-
-```powershell
 $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD="1"
 python -m pytest -q
-```
 
-## Evaluation Dataset
 
-The project includes a golden dataset containing 10 scenarios covering:
+## Evaluation Data Collection
 
-- Factual question answering.
-- Missing information.
-- Ambiguous questions.
-- Conflicting policy versions.
-- Adversarial input scenarios.
+The golden dataset evaluation runner can be executed using:
 
-The evaluation data collection workflow executes questions against the RAG application and saves generated answers, retrieved text contexts, and expected answers to:
 
-`results/ragas_evaluation_data.json`
+python -m evaluation.ragas.run_evaluation
+
+
+The runner sends the golden dataset questions through the RAG pipeline and collects the generated answers, retrieved contexts, sources, and reference data.
+
+The resulting evaluation data is written to:
+
+results/ragas_evaluation_data.json
+
+
+This output supports further evaluation. It does not represent RAGAS metric scores.
 
 ## Design Considerations
 
-- Uses locally hosted LLM inference through Ollama.
-- Uses ChromaDB for persistent vector storage.
-- Maintains policy version integrity during document updates.
-- Treats retrieved document content as untrusted input in the generation prompt.
-- Separates application functionality from automated quality validation.
+- Policy version integrity is validated during ingestion.
+- Superseded policy documents are excluded from retrieval.
+- The language model is instructed to generate answers using the retrieved context rather than unsupported information.
+- Retrieved contexts and source filenames are retained for evaluation and traceability.
+- Automated tests cover both expected behavior and invalid input scenarios.
 
-## Future Scope
+## Current Scope and Limitations
 
-The current project establishes the RAG application and automated quality testing foundation. Advanced metric-based evaluation, dedicated security testing, and CI/CD integration can be added in subsequent iterations.
-
-## Author
-
-**AI Quality Engineering Portfolio Project**
-
-Built to demonstrate the application of Python automation, API testing, RAG architecture, LLM integration, and GenAI quality engineering principles.
-The project executes 10 golden dataset scenarios against the RAG application and collects generated answers, retrieved contexts, and expected answers for evaluation. RAGAS metric-based scoring is not yet implemented.
+- The application uses local Ollama models for embedding generation and answer generation.
+- The knowledge base contains sample HR and travel policy documents.
+- The golden dataset runner collects evaluation data, but RAGAS metric-based evaluation is not implemented.
+- The application is a portfolio and testing project, not a production deployment.
