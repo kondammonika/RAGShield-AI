@@ -1,3 +1,10 @@
+
+fastapi
+uvicorn
 python-multipart
 PyMuPDF
-sentence-transformers
+chromadb
+requests
+pydantic
+pytest
+httpx
